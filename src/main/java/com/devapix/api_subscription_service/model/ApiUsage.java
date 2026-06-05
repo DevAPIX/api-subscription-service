@@ -1,17 +1,12 @@
 package com.devapix.api_subscription_service.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import lombok.*;
 
-import java.time.LocalDateTime;
-
 @Entity
-@Table(name = "api_usage", indexes = {
-        @Index(name = "idx_api_usage_api_id", columnList = "api_id"),
-        @Index(name = "idx_api_usage_consumer_id", columnList = "consumer_id"),
-        @Index(name = "idx_api_usage_api_key", columnList = "api_key"),
-        @Index(name = "idx_api_usage_request_time", columnList = "request_time")
-})
+@Table(name = "api_usage", schema = "public", indexes = {@Index(name = "idx_api_usage_api_id", columnList = "api_id"), @Index(name = "idx_api_usage_consumer_id", columnList = "consumer_id"),
+    @Index(name = "idx_api_usage_api_key", columnList = "api_key"), @Index(name = "idx_api_usage_request_time", columnList = "request_time")})
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,6 +15,7 @@ public class ApiUsage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "api_id", nullable = false)
