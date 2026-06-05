@@ -1,8 +1,13 @@
 package com.devapix.api_subscription_service.advice;
 
+
 import com.devapix.api_subscription_service.exception.DuplicateSubscriptionException;
 import com.devapix.api_subscription_service.exception.ResourceNotFoundException;
 import com.devapix.api_subscription_service.exception.SubscriptionLimitExceededException;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
@@ -12,11 +17,6 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
 
 @RestControllerAdvice
 @Slf4j
@@ -56,7 +56,6 @@ public class GlobalExceptionHandler {
             fieldErrors.put(error.getField(), error.getDefaultMessage());
         }
         log.warn("Validation failed: {}", fieldErrors);
-
         Map<String, Object> body = new HashMap<>();
         body.put("timestamp", LocalDateTime.now().toString());
         body.put("status", HttpStatus.BAD_REQUEST.value());

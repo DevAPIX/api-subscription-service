@@ -1,13 +1,12 @@
 package com.devapix.api_subscription_service.repo;
 
 import com.devapix.api_subscription_service.model.ApiSubscription;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface ApiSubscriptionRepo extends JpaRepository<ApiSubscription, Integer> {
 
@@ -22,6 +21,10 @@ public interface ApiSubscriptionRepo extends JpaRepository<ApiSubscription, Inte
     boolean existsByApiIdAndConsumerId(Integer apiId, Integer consumerId);
     
     boolean existsByApiIdAndConsumerIdAndStatus(Integer apiId, Integer consumerId, String status);
+
+    boolean existsByApiIdAndStatus(Integer apiId, String status);
+
+    boolean existsByApiIdAndConsumerIdAndSubscriptionTypeIgnoreCase(Integer apiId, Integer consumerId, String subscriptionType);
 
     @Query("""
         SELECT s FROM ApiSubscription s

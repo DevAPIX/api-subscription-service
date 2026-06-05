@@ -1,9 +1,8 @@
 package com.devapix.api_subscription_service.dto.response;
 
+import java.util.Map;
 import lombok.Builder;
 import lombok.Data;
-
-import java.util.Map;
 
 @Data
 @Builder
